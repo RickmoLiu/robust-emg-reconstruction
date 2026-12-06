@@ -2,7 +2,7 @@
 
 **Independent Research Project | October 2026 – Present**
 
-Recovering missing facial EMG channels—and testing whether the recovered signals preserve information for speech recognition.
+Recovering missing facial EMG channels and testing whether the recovered signals preserve information for speech recognition.
 
 > **Research preview.** Ongoing, unpublished research. This page presents selected experimental results, not a complete implementation or reproducibility release.
 
