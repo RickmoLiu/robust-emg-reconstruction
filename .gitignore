@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/README.md
+!/assets/
+/assets/*
+!/assets/reconstruction-overview.svg
+!/assets/reconstruction-overview.png
