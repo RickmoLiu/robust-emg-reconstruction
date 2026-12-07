@@ -150,3 +150,8 @@ These references credit prior work and datasets; they are not publications of th
 M.Sc. in Electrical Engineering and Information Technology, Leibniz University Hannover (2026)
 
 [Google Scholar](https://scholar.google.com/citations?user=Tfw5qKgAAAAJ) · [GitHub](https://github.com/RickmoLiu) · [ORCID](https://orcid.org/0009-0005-0465-1729) · [LinkedIn](https://www.linkedin.com/in/ruchen-liu/)
+
+
+## Selected audio examples
+
+[Listen to samples E, F and G](audio-examples/README.md): full-channel synthesized speech and paired DIRECT / TCN examples for K1-K4. These are selected post-hoc illustrations, not replacements for the aggregate results above.
