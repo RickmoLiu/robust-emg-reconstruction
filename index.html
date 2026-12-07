@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Research preview: missing-channel EMG reconstruction, Gaddy evaluation results, and paired online audio demonstrations."><title>Robust EMG Reconstruction · Ruchen Liu</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;color:#23313d;background:#fff;font:16px/1.75 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#216e82;text-underline-offset:4px}header{background:#f2f7f8;border-bottom:1px solid #dfe9eb}.hero{max-width:1120px;margin:auto;padding:62px 28px 48px}.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:750;color:#27866f}h1{font-size:clamp(30px,4vw,47px);line-height:1.16;max-width:960px;letter-spacing:-1.3px;margin:17px 0 23px}.hero p{max-width:780px;color:#526473;font-size:19px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.button{border:1px solid #27866f;border-radius:6px;padding:10px 19px;text-decoration:none;font-weight:650}.primary{background:#27866f;color:white}.nav{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(8px);border-bottom:1px solid #e4e9ec;z-index:5}.nav div{max-width:1120px;margin:auto;display:flex;gap:26px;padding:14px 28px;overflow-x:auto}.nav a{font-size:14px;white-space:nowrap;text-decoration:none;font-weight:600}main{max-width:1120px;margin:auto;padding:32px 28px 70px}h2{font-size:28px;line-height:1.3;letter-spacing:-.4px;margin:54px 0 20px;border-bottom:1px solid #e2e8eb;padding-bottom:12px}h3{font-size:21px;margin:28px 0 12px}p,li{max-width:100%}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:23px 0}th,td{padding:13px 15px;border-bottom:1px solid #e0e7eb;text-align:left}thead{background:#edf3f5}tbody tr:nth-child(even){background:#f7f9fa}blockquote{margin:24px 0;padding:14px 22px;background:#f2f7f8;border-left:3px solid #27866f}blockquote p{margin:0}.listening{margin-top:60px}.notice{font-size:14px;background:#f1f6f7;padding:18px 22px;border-radius:8px;color:#4b606d}.sample-links{display:flex;gap:14px;flex-wrap:wrap}.sample-links a{border:1px solid #d5e0e5;padding:6px 13px;border-radius:5px;text-decoration:none}.sample{margin:36px 0 52px;padding:26px;border:1px solid #dbe5e8;border-radius:12px;box-shadow:0 6px 24px #243e4c06}.sample-heading{display:flex;align-items:center;justify-content:space-between;gap:25px}.sample-heading h3{margin:6px 0}.full-player{display:grid;gap:7px}.full-player strong{font-size:13px;color:#416577}audio{display:block;width:100%;min-width:240px;max-width:330px;height:40px}.transcript{padding:18px 0 6px;font-size:17px}.table-scroll{overflow-x:auto}.audio-table{table-layout:fixed;margin:14px 0 0}.audio-table th:first-child{width:24%}.audio-table th:nth-child(2),.audio-table th:nth-child(3){width:38%}.audio-table td{vertical-align:middle}.audio-table small,.full-player small{display:block;font-size:11px;color:#607281;margin-top:8px;font-weight:400}.audio-table thead small{margin:0}.audio-table td:last-child{background:#eef7f440}.k-badge{display:inline-block;background:#e6eeef;border-radius:5px;padding:2px 9px;color:#294c55}.audio-table span+small{font-size:12px}small span{padding:0 4px}footer{background:#f3f6f7;border-top:1px solid #dfe7ea;text-align:center;padding:25px;color:#60717b;font-size:13px}@media(max-width:720px){.hero{padding:38px 20px}main{padding:22px 16px}.nav div{padding:12px 16px;gap:18px}.sample{padding:16px}.sample-heading{display:block}.full-player{margin-top:20px}.audio-table{min-width:710px}table:not(.audio-table){display:block;overflow-x:auto}h2{font-size:24px}}
+</style></head><body><header><div class="hero"><span class="eyebrow">INDEPENDENT RESEARCH · ONGOING / UNPUBLISHED</span><h1>Robust Reconstruction of Missing EMG Channels for Silent Speech Interfaces</h1><p>Recovering missing facial EMG channels—and examining what survives in synthesized speech.</p><div class="buttons"><a class="button primary" href="#listening">Listen to the examples</a><a class="button" href="#signal-reconstruction-on-gaddy-data">Explore the results</a><a class="button" href="https://github.com/RickmoLiu/robust-emg-reconstruction">GitHub repository ↗</a></div></div></header><nav class="nav" aria-label="Page navigation"><div><a href="#overview">Overview</a><a href="#signal-reconstruction-on-gaddy-data">Reconstruction</a><a href="#downstream-speech-recognition">Speech recognition</a><a href="#listening">Listening examples</a><a href="#interpretation-and-limitations">Limitations</a><a href="#author">Author</a></div></nav><main><p><strong>Independent Research Project | October 2026 – Present</strong></p>
+<p>Recovering missing facial EMG channels and investigating whether reconstructed signals preserve information for downstream speech recognition.</p>
+<blockquote>
+<p><strong>Research preview.</strong> Ongoing, unpublished research. This repository presents selected experimental results, not a complete implementation or reproducibility release.</p>
+</blockquote>
+<h2 id="key-findings">Key Findings</h2>
+<ul>
+<li>Evaluated all <strong>162 missing-channel configurations</strong> involving one to four missing channels in eight-channel facial sEMG.</li>
+<li>Conducted <strong>seven leave-one-session-out folds</strong>, comprising <strong>1,588 held-out recording evaluations</strong> on the single-speaker Gaddy &amp; Klein dataset.</li>
+<li>Achieved mean missing-channel Pearson correlations of <strong>0.714–0.800</strong>, outperforming linear and ridge baselines at all four dropout levels.</li>
+<li>Reduced mean downstream DeepSpeech WER by <strong>14.39–25.99 percentage points</strong> relative to zero-filled inputs across the four dropout levels.</li>
+<li>Achieved lower DeepSpeech WER than both zero-filling and ridge reconstruction in <strong>162/162 configurations</strong> under the frozen downstream evaluation protocol.</li>
+</ul>
+<p>These preliminary findings are specific to the evaluated single-speaker setting; they do not establish cross-speaker generalization or statistical significance.</p>
+<p align="center">
+  <img src="assets/reconstruction-overview.png" width="850" alt="Conceptual missing-channel reconstruction: observed channels in blue, missing channels reconstructed in green">
+</p>
+
+<p><em>Conceptual illustration using synthetic signals. The traces are neither participant data nor experimental model predictions. Observed channels are preserved; only missing channels are reconstructed.</em></p>
+<h2 id="overview">Overview</h2>
+<p>Silent speech interfaces use muscle activity to capture speech-related information without requiring audible speech. Losing an electrode removes an entire input channel. This project investigates how much of that signal—and its downstream utility—can be recovered from the channels that remain.</p>
+<p>The study compares a mask-aware temporal convolutional reconstruction model with linear and ridge-regression baselines. It evaluates both waveform fidelity and speech recognition after a frozen EMG-to-speech pipeline. A high waveform correlation alone does not establish intelligibility.</p>
+<h2 id="experimental-scope">Experimental scope</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Evaluation scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>Eight facial sEMG channels; complete-channel loss throughout each recording</td>
+</tr>
+<tr>
+<td>Dropout configurations</td>
+<td>All 162 subsets of one to four missing channels (8 / 28 / 56 / 70)</td>
+</tr>
+<tr>
+<td>Reconstruction data</td>
+<td>Gaddy &amp; Klein: one speaker, seven recording sessions</td>
+</tr>
+<tr>
+<td>Reconstruction evaluation</td>
+<td>1,588 held-out recording evaluations across seven leave-one-session-out folds</td>
+</tr>
+<tr>
+<td>Downstream evaluation</td>
+<td>99-recording intersection with the official Gaddy test split; each recording is held out from its corresponding reconstruction fold</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Training-derived normalization, validation-based selection, frozen downstream models during reconstruction evaluation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="signal-reconstruction-on-gaddy-data">Signal reconstruction on Gaddy data</h2>
+<p>Pearson correlation is higher-is-better; normalized RMSE (NRMSE) is lower-is-better. Only missing channels are scored.</p>
+<p align="center">
+  <img src="assets/reconstruction-pearson.png" width="850" alt="Grouped bars comparing Linear, Ridge and TCN Pearson correlation across one to four missing channels">
+</p>
+
+<p><em>Figure 1. Mean missing-channel Pearson correlation across dropout levels. Bars show the reported macro averages, not uncertainty intervals.</em></p>
+<table>
+<thead>
+<tr>
+<th>Missing channels</th>
+<th style="text-align: right;">Configurations</th>
+<th style="text-align: right;">Linear Pearson ↑</th>
+<th style="text-align: right;">Ridge Pearson ↑</th>
+<th style="text-align: right;">TCN Pearson ↑</th>
+<th style="text-align: right;">TCN NRMSE ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.5993</td>
+<td style="text-align: right;">0.6519</td>
+<td style="text-align: right;"><strong>0.8004</strong></td>
+<td style="text-align: right;">0.5907</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0.5754</td>
+<td style="text-align: right;">0.6251</td>
+<td style="text-align: right;"><strong>0.7799</strong></td>
+<td style="text-align: right;">0.6166</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">0.5454</td>
+<td style="text-align: right;">0.5911</td>
+<td style="text-align: right;"><strong>0.7524</strong></td>
+<td style="text-align: right;">0.6488</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">0.5084</td>
+<td style="text-align: right;">0.5475</td>
+<td style="text-align: right;"><strong>0.7136</strong></td>
+<td style="text-align: right;">0.6895</td>
+</tr>
+</tbody>
+</table>
+<p><em>Linear uses the best available single-channel regression baseline. Results average missing targets within each recording/configuration, then recordings within sessions, configurations within each dropout level, and sessions with equal weight. These are macro averages, not per-recording guarantees or confidence intervals.</em></p>
+<h2 id="downstream-speech-recognition">Downstream speech recognition</h2>
+<p>The evaluation follows <strong>EMG → frozen Gaddy synthesis model → HiFi-GAN audio → ASR → WER</strong>. No downstream model is retrained for a missing-channel condition.</p>
+<ul>
+<li><strong>FULL:</strong> original eight-channel input.</li>
+<li><strong>DIRECT:</strong> missing channels zero-filled without reconstruction.</li>
+<li><strong>RIDGE / TCN:</strong> only missing channels replaced by reconstructed signals.</li>
+</ul>
+<p>For each configuration, WER is computed over the same 99 recordings. Each row below is the equal-weight mean of configuration-level corpus WERs, not the mean of utterance WERs. WER values are percentages; reductions are <strong>percentage points (pp)</strong>.</p>
+<h3 id="gaddy-deepspeech-evaluation">Gaddy / DeepSpeech evaluation</h3>
+<p>The reproduced FULL baseline is <strong>36.0294% WER</strong> (588 edits / 1,632 reference words), consistent with the original project's approximately 36% synthesis-WER reference. This baseline is a reproduction of the pretrained stack, not a new model contribution.</p>
+<p align="center">
+  <img src="assets/deepspeech-wer.png" width="850" alt="Grouped WER bars for Direct, Ridge and TCN with the full-channel baseline at 36.03 percent">
+</p>
+
+<p><em>Figure 2. Mean DeepSpeech WER across dropout levels. The dashed line marks the reproduced FULL baseline; lower is better.</em></p>
+<table>
+<thead>
+<tr>
+<th>Missing channels</th>
+<th style="text-align: right;">DIRECT WER ↓</th>
+<th style="text-align: right;">Ridge WER ↓</th>
+<th style="text-align: right;">TCN WER ↓</th>
+<th style="text-align: right;">DIRECT − TCN (pp) ↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">60.08</td>
+<td style="text-align: right;">53.66</td>
+<td style="text-align: right;"><strong>45.69</strong></td>
+<td style="text-align: right;">14.39</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">84.27</td>
+<td style="text-align: right;">75.24</td>
+<td style="text-align: right;"><strong>58.28</strong></td>
+<td style="text-align: right;">25.99</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">94.43</td>
+<td style="text-align: right;">88.71</td>
+<td style="text-align: right;"><strong>72.22</strong></td>
+<td style="text-align: right;">22.21</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">98.53</td>
+<td style="text-align: right;">94.70</td>
+<td style="text-align: right;"><strong>83.66</strong></td>
+<td style="text-align: right;">14.87</td>
+</tr>
+</tbody>
+</table>
+<p>TCN reconstruction yields lower WER than both DIRECT and Ridge in <strong>162/162 configurations</strong> under this evaluation. The primary metric retains all 99 recordings, including the reference that becomes empty under the official text transformations, and uses the official full-list corpus aggregation.</p>
+<h3 id="whisper-medium-evaluation">Whisper-medium evaluation</h3>
+<p>A separate formal evaluation uses frozen <strong>Whisper-medium</strong>, peak-normalized synthesized audio, and June-compatible text processing. Its FULL baseline is <strong>24.8632% WER</strong>. This table uses the original formal decoding results; no post-hoc anti-repetition decoding results are substituted.</p>
+<p align="center">
+  <img src="assets/whisper-wer.png" width="850" alt="Direct and TCN Whisper-medium WER across four dropout levels, with full-channel baseline at 24.86 percent">
+</p>
+
+<p><em>Figure 3. Mean Whisper-medium WER under its separate evaluation protocol. Values above 100% are retained. The dashed line marks the FULL baseline.</em></p>
+<table>
+<thead>
+<tr>
+<th>Missing channels</th>
+<th style="text-align: right;">DIRECT WER ↓</th>
+<th style="text-align: right;">TCN WER ↓</th>
+<th style="text-align: right;">DIRECT − TCN (pp) ↑</th>
+<th style="text-align: right;">Configurations with TCN &lt; DIRECT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">53.52</td>
+<td style="text-align: right;"><strong>35.63</strong></td>
+<td style="text-align: right;">17.89</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">98.83</td>
+<td style="text-align: right;"><strong>52.35</strong></td>
+<td style="text-align: right;">46.48</td>
+<td style="text-align: right;">28/28</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">122.60</td>
+<td style="text-align: right;"><strong>71.44</strong></td>
+<td style="text-align: right;">51.16</td>
+<td style="text-align: right;">56/56</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">110.59</td>
+<td style="text-align: right;"><strong>100.23</strong></td>
+<td style="text-align: right;">10.36</td>
+<td style="text-align: right;">48/70</td>
+</tr>
+</tbody>
+</table>
+<p>At four missing channels, TCN wins in <strong>48 configurations</strong>, ties in <strong>1</strong>, and loses in <strong>21</strong>. This is a substantial remaining limitation, despite the lower average WER. WER can exceed 100% because insertions are counted; values are not capped.</p>
+<p>The Whisper protocol pools per-utterance word-edit counts using its guarded reference denominator. Its normalization and scoring differ from the DeepSpeech evaluation, so absolute scores across the two ASR systems are not a controlled comparison of reconstruction quality. The frozen synthesis stack uses the official Gaddy assets; the Whisper evaluation should not be read as an exact reproduction of every detail of another paper's protocol.</p>
+<section id="listening" class="listening"><span class="eyebrow">HEAR THE DIFFERENCE</span><h2>Listening examples</h2><p>Compare the same sentence before channel loss, after dropout, and after reconstruction. FULL is synthesized speech from all eight EMG channels—not a human recording.</p><div class="notice"><strong>Selected illustrations, not aggregate performance.</strong> Selected post-hoc illustrations, not representative aggregate results. For each sample and K, select the missing-channel configuration minimizing the larger of Whisper and DeepSpeech utterance WER; break ties by their mean, then configuration index. Configurations need not be nested. DIRECT and TCN always use the same missing channels. Cached formal scores are reused; audio is unchanged. WER is not a perceptual quality rating.</div><p class="sample-links"><a href="#sample-E">Sample E · 10.6 s</a><a href="#sample-F">Sample F · 5.9 s</a><a href="#sample-G">Sample G · 7.0 s</a></p><article class="sample" id="sample-E"><div class="sample-heading"><div><span class="eyebrow">LISTENING SAMPLE E</span><h3>10.6 seconds · K1–K4</h3></div><div class="full-player"><strong>FULL · All 8 channels</strong><audio controls preload="none" aria-label="Sample E full eight channels"><source src="audio-examples/audio/E/full.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 10.34% <span>·</span> DeepSpeech 13.79%</small></div></div><p class="transcript"><strong>Reference text:</strong> <em>The light upon the railway puzzled me at first; there were a black heap and a vivid glare, and to the right of that a row of yellow oblongs.</em></p><div class="table-scroll"><table class="audio-table"><thead><tr><th>Dropout / missing channels</th><th>DIRECT <small>No reconstruction</small></th><th>TCN <small>Reconstructed</small></th></tr></thead><tbody><tr><th><span class="k-badge">K1</span><small>CH2</small></th><td><audio controls preload="none" aria-label="Sample E K1 direct"><source src="audio-examples/audio/E/k1-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 34.48% <span>·</span> DeepSpeech 44.83%</small></td><td><audio controls preload="none" aria-label="Sample E K1 tcn"><source src="audio-examples/audio/E/k1-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 17.24% <span>·</span> DeepSpeech 13.79%</small></td></tr><tr><th><span class="k-badge">K2</span><small>CH2-CH5</small></th><td><audio controls preload="none" aria-label="Sample E K2 direct"><source src="audio-examples/audio/E/k2-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 89.66% <span>·</span> DeepSpeech 89.66%</small></td><td><audio controls preload="none" aria-label="Sample E K2 tcn"><source src="audio-examples/audio/E/k2-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 24.14% <span>·</span> DeepSpeech 20.69%</small></td></tr><tr><th><span class="k-badge">K3</span><small>CH2-CH6-CH8</small></th><td><audio controls preload="none" aria-label="Sample E K3 direct"><source src="audio-examples/audio/E/k3-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 100.00% <span>·</span> DeepSpeech 89.66%</small></td><td><audio controls preload="none" aria-label="Sample E K3 tcn"><source src="audio-examples/audio/E/k3-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 24.14% <span>·</span> DeepSpeech 24.14%</small></td></tr><tr><th><span class="k-badge">K4</span><small>CH2-CH6-CH7-CH8</small></th><td><audio controls preload="none" aria-label="Sample E K4 direct"><source src="audio-examples/audio/E/k4-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 100.00% <span>·</span> DeepSpeech 100.00%</small></td><td><audio controls preload="none" aria-label="Sample E K4 tcn"><source src="audio-examples/audio/E/k4-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 31.03% <span>·</span> DeepSpeech 34.48%</small></td></tr></tbody></table></div></article><article class="sample" id="sample-F"><div class="sample-heading"><div><span class="eyebrow">LISTENING SAMPLE F</span><h3>5.9 seconds · K1–K4</h3></div><div class="full-player"><strong>FULL · All 8 channels</strong><audio controls preload="none" aria-label="Sample F full eight channels"><source src="audio-examples/audio/F/full.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 0.00% <span>·</span> DeepSpeech 18.75%</small></div></div><p class="transcript"><strong>Reference text:</strong> <em>The soldiers were having the greatest difficulty in making them realise the gravity of their position.</em></p><div class="table-scroll"><table class="audio-table"><thead><tr><th>Dropout / missing channels</th><th>DIRECT <small>No reconstruction</small></th><th>TCN <small>Reconstructed</small></th></tr></thead><tbody><tr><th><span class="k-badge">K1</span><small>CH4</small></th><td><audio controls preload="none" aria-label="Sample F K1 direct"><source src="audio-examples/audio/F/k1-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 6.25% <span>·</span> DeepSpeech 31.25%</small></td><td><audio controls preload="none" aria-label="Sample F K1 tcn"><source src="audio-examples/audio/F/k1-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 0.00% <span>·</span> DeepSpeech 6.25%</small></td></tr><tr><th><span class="k-badge">K2</span><small>CH5-CH8</small></th><td><audio controls preload="none" aria-label="Sample F K2 direct"><source src="audio-examples/audio/F/k2-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 93.75% <span>·</span> DeepSpeech 81.25%</small></td><td><audio controls preload="none" aria-label="Sample F K2 tcn"><source src="audio-examples/audio/F/k2-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 0.00% <span>·</span> DeepSpeech 6.25%</small></td></tr><tr><th><span class="k-badge">K3</span><small>CH4-CH6-CH8</small></th><td><audio controls preload="none" aria-label="Sample F K3 direct"><source src="audio-examples/audio/F/k3-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 106.25% <span>·</span> DeepSpeech 100.00%</small></td><td><audio controls preload="none" aria-label="Sample F K3 tcn"><source src="audio-examples/audio/F/k3-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 12.50% <span>·</span> DeepSpeech 25.00%</small></td></tr><tr><th><span class="k-badge">K4</span><small>CH2-CH5-CH6-CH8</small></th><td><audio controls preload="none" aria-label="Sample F K4 direct"><source src="audio-examples/audio/F/k4-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 100.00% <span>·</span> DeepSpeech 93.75%</small></td><td><audio controls preload="none" aria-label="Sample F K4 tcn"><source src="audio-examples/audio/F/k4-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 18.75% <span>·</span> DeepSpeech 37.50%</small></td></tr></tbody></table></div></article><article class="sample" id="sample-G"><div class="sample-heading"><div><span class="eyebrow">LISTENING SAMPLE G</span><h3>7.0 seconds · K1–K4</h3></div><div class="full-player"><strong>FULL · All 8 channels</strong><audio controls preload="none" aria-label="Sample G full eight channels"><source src="audio-examples/audio/G/full.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 0.00% <span>·</span> DeepSpeech 13.64%</small></div></div><p class="transcript"><strong>Reference text:</strong> <em>After a while I left them, and went on to the railway station to get as many morning papers as I could.</em></p><div class="table-scroll"><table class="audio-table"><thead><tr><th>Dropout / missing channels</th><th>DIRECT <small>No reconstruction</small></th><th>TCN <small>Reconstructed</small></th></tr></thead><tbody><tr><th><span class="k-badge">K1</span><small>CH6</small></th><td><audio controls preload="none" aria-label="Sample G K1 direct"><source src="audio-examples/audio/G/k1-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 18.18% <span>·</span> DeepSpeech 36.36%</small></td><td><audio controls preload="none" aria-label="Sample G K1 tcn"><source src="audio-examples/audio/G/k1-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 0.00% <span>·</span> DeepSpeech 9.09%</small></td></tr><tr><th><span class="k-badge">K2</span><small>CH6-CH8</small></th><td><audio controls preload="none" aria-label="Sample G K2 direct"><source src="audio-examples/audio/G/k2-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 36.36% <span>·</span> DeepSpeech 54.55%</small></td><td><audio controls preload="none" aria-label="Sample G K2 tcn"><source src="audio-examples/audio/G/k2-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 0.00% <span>·</span> DeepSpeech 13.64%</small></td></tr><tr><th><span class="k-badge">K3</span><small>CH4-CH6-CH8</small></th><td><audio controls preload="none" aria-label="Sample G K3 direct"><source src="audio-examples/audio/G/k3-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 86.36% <span>·</span> DeepSpeech 81.82%</small></td><td><audio controls preload="none" aria-label="Sample G K3 tcn"><source src="audio-examples/audio/G/k3-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 22.73% <span>·</span> DeepSpeech 27.27%</small></td></tr><tr><th><span class="k-badge">K4</span><small>CH4-CH6-CH7-CH8</small></th><td><audio controls preload="none" aria-label="Sample G K4 direct"><source src="audio-examples/audio/G/k4-direct.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 100.00% <span>·</span> DeepSpeech 95.45%</small></td><td><audio controls preload="none" aria-label="Sample G K4 tcn"><source src="audio-examples/audio/G/k4-tcn.wav" type="audio/wav">Audio playback is not supported by this browser.</audio><small>Whisper 9.09% <span>·</span> DeepSpeech 40.91%</small></td></tr></tbody></table></div></article></section><h2 id="interpretation-and-limitations">Interpretation and limitations</h2>
+<p>The results support studying reconstruction as a way to reduce the downstream impact of missing electrodes within the evaluated setting. They do not establish clinical utility, cross-speaker generalization, or statistical significance.</p>
+<ul>
+<li>Both signal and downstream studies use a single speaker; seven sessions are not seven participants.</li>
+<li>The 1,588-recording signal cohort and 99-recording downstream cohort are distinct evaluation scopes.</li>
+<li>Fold-local training/validation/test isolation does not erase historical development exposure. Some Gaddy evaluation data had been encountered in earlier development; this is not presented as a pristine, researcher-unseen benchmark.</li>
+<li>Reconstruction remains imperfect, and downstream degradation is severe at higher dropout levels, particularly in the formal Whisper K4 results.</li>
+</ul>
+<h2 id="ongoing-work">Ongoing work</h2>
+<p>External validation on <strong>EMG-VCTK</strong>, introduced with <em>DiffMV-ETS</em>, is in progress. That research line is not yet complete and its performance results are not presented here.</p>
+<h2 id="research-topics">Research topics</h2>
+<p>Biosignal reconstruction · Missing modalities · Temporal modeling · Silent speech interfaces · Session-aware evaluation · Downstream robustness</p>
+<h2 id="availability">Availability</h2>
+<p>This research preview contains selected aggregate results, visualizations of those results and an original synthetic illustration. Core model implementations, architecture specifications, training procedures, checkpoints, participant signals, full experiment logs and internal research materials are not released. The experiments cannot be reproduced from this repository alone. No submission, acceptance or publication is claimed.</p>
+<p>Datasets must be obtained from their original providers under their respective terms. No project-wide software or data license is granted by this preview.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Gaddy, D. and Klein, D. <strong>Digital Voicing of Silent Speech.</strong> EMNLP 2020. <a href="https://aclanthology.org/2020.emnlp-main.445/">Paper</a> · <a href="https://doi.org/10.5281/zenodo.4064408">Dataset</a></li>
+<li>Gaddy, D. and Klein, D. <strong>An Improved Model for Voicing Silent Speech.</strong> ACL 2021. <a href="https://aclanthology.org/2021.acl-short.23/">Paper</a> · <a href="https://github.com/dgaddy/silent_speech">Official project</a></li>
+<li>Scheck, K. et al. <strong>DiffMV-ETS: Diffusion-based Multi-Voice Electromyography-to-Speech Conversion using Speaker-Independent Speech Training Targets.</strong> Interspeech 2025. <a href="https://www.isca-archive.org/interspeech_2025/scheck25_interspeech.html">Paper</a> · <a href="https://osf.io/jbsu2/">EMG-VCTK</a></li>
+<li>Hwang et al. <strong>EMG-to-Speech with Fewer Channels.</strong> <a href="https://github.com/SPJune/SS_by_Channel">Public evaluation code</a></li>
+</ul>
+<p>These references credit prior work and datasets; they are not publications of this independent project.</p>
+<h2 id="author">Author</h2>
+<p><strong>Ruchen Liu</strong> · Independent Researcher<br>
+M.Sc. in Electrical Engineering and Information Technology, Leibniz University Hannover (2026)</p>
+<p><a href="https://scholar.google.com/citations?user=Tfw5qKgAAAAJ">Google Scholar</a> · <a href="https://github.com/RickmoLiu">GitHub</a> · <a href="https://orcid.org/0009-0005-0465-1729">ORCID</a> · <a href="https://www.linkedin.com/in/ruchen-liu/">LinkedIn</a></p></main><footer>Research preview · Selected findings and audio illustrations · No model or training code released</footer><script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})));</script></body></html>
